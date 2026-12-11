@@ -1,0 +1,16 @@
+# Third-party downloads: fetched by TOOLKIT/fetch_tools.py, never committed
+TOOLS/**
+!TOOLS/**/
+!TOOLS/**/README.txt
+
+# Scan output: evidence about a real machine, never committed
+REPORTS/**
+!REPORTS/README.txt
+
+# Written per kit by TOOLKIT/seal_kit.py
+TOOLKIT/SHA256SUMS.txt
+
+__pycache__/
+*.pyc
+.DS_Store
+._*

@@ -1,0 +1,43 @@
+SCAMPTON INN-SPECTOR - third-party components
+=============================================
+
+The MIT License in TOOLKIT/LICENSE covers only SCAMPTON INN-SPECTOR's own files
+(mac_offline_audit.sh, audit_engine.py, PREPARE_USB.md and the README files).
+The components below are carried on the USB in TOOLS/ unmodified, are run or read
+offline only, and stay under their own licences. Download URLs and SHA-256 values
+are in TOOLS/SOURCES.json and TOOLKIT/SHA256SUMS.txt.
+
+Python 3.12.16 (python-build-standalone release 20261211, Apple Silicon and Intel)
+  Source   https://github.com/astral-sh/python-build-standalone
+  Licence  Python Software Foundation License Version 2 for CPython. The archive
+           also contains libraries under their own licences (listed inside it).
+  Checked  SHA-256 matches GitHub's published digest and the release SHA256SUMS.
+
+YARA-X 1.25.0 (VirusTotal), Apple Silicon and Intel builds
+  Source   https://github.com/VirusTotal/yara-x
+  Licence  BSD 3-Clause
+  Checked  SHA-256 matches the publisher's digest.
+
+Elastic Security macOS YARA rules (protections-artifacts, pinned commit)
+  Source   https://github.com/elastic/protections-artifacts
+  Licence  Elastic License 2.0 (copy in TOOLS/rules/elastic/LICENSE.txt)
+
+YARA Forge rule packages (core and extended, release 20261206)
+  Source   https://github.com/YARAHQ/yara-forge
+  Licence  A collection: each rule keeps its original author's licence, recorded
+           in that rule's metadata.
+
+Apple XProtect rules package (XProtectPlistConfigData)
+  Source   Apple software-update catalog
+  Licence  Apple software. Used unmodified, read only, for local checks. Its Apple
+           signature is checked on the Mac with pkgutil before use.
+
+KnockKnock 4.1.0 (Objective-See) - optional, not run by the scanner
+  Source   https://github.com/objective-see/KnockKnock
+  Licence  See the project's own licence.
+
+Trademarks
+  The name is a joke about where the trouble started. This project is not
+  affiliated with, sponsored or endorsed by Hilton or Hampton by Hilton.
+  Apple, macOS and XProtect are trademarks of Apple Inc. YARA-X is a VirusTotal
+  project. Elastic is a trademark of Elasticsearch B.V.
