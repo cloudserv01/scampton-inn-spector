@@ -21,6 +21,7 @@
 - [After the scan](#after-the-scan)
 - [FAQ](#faq)
 - [Repository layout](#repository-layout)
+- [Known issues and roadmap](#known-issues-and-roadmap)
 - [Limits](#limits)
 - [License and credits](#license-and-credits)
 
@@ -271,6 +272,15 @@ docs/screenshots/          the images on this page
 ```
 
 Third-party tools and rules are **not** stored in this repository. `fetch_tools.py` downloads them from their publishers and verifies them.
+
+## Known issues and roadmap
+
+Found during the first real deep scan. These are being worked on:
+
+- **No progress output in long steps.** The M3 dropper hunt, app signature checks and the M7 YARA scan print one line when they start and nothing more until they finish, so a healthy scan can look frozen for an hour or more. Planned: a heartbeat line every minute (step, files done, current folder, elapsed time) and a `--status` command.
+- **Online-only cloud files can block a read.** On an offline Mac, reading an iCloud Drive / File Provider placeholder (`dataless` file) can wait indefinitely. The YARA step has per-folder time limits, but the M3 file walk does not. Planned: skip dataless files and cloud-storage folders (logged as a gap), plus a time budget for every step.
+- **The Mac can sleep during long scans.** Planned: the scanner holds a `caffeinate` assertion itself. Until then, run `caffeinate -dims` in a second window.
+- **Deep mode gives no estimate.** Planned: a file count and time estimate up front, and the option to skip a module.
 
 ## Limits
 
